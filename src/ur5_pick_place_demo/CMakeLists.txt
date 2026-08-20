@@ -32,9 +32,18 @@ ament_target_dependencies(
   sensor_msgs
 )
 
+add_executable(task_node src/task_node.cpp)
+
+ament_target_dependencies(
+  task_node
+  rclcpp
+  trajectory_msgs
+)
+
 install(
   TARGETS 
   state_monitor
+  task_node
   DESTINATION lib/${PROJECT_NAME}
 )
 
