@@ -40,10 +40,21 @@ ament_target_dependencies(
   trajectory_msgs
 )
 
+add_executable (arm_executor src/arm_executor)
+
+ament_target_dependencies(
+  arm_executor
+  rclcpp
+  rclcpp_action
+  trajectory_msgs
+  control_msgs
+)
+
 install(
   TARGETS 
   state_monitor
   task_node
+  arm_executor
   DESTINATION lib/${PROJECT_NAME}
 )
 
